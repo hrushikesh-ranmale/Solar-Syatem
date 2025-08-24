@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Solar System — Journey • Scroll • Music</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="header">
+    <div class="container row">
+      <div class="title"><span class="dot"></span><span>The - Solar System</span></div>
+      <div class="modes">
+        <button class="btn primary" id="goJourney">Journey</button>
+        <button class="btn" id="focusStory">Scroll Story</button>
+        <button class="btn" id="focusMusic">Music Viz</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container hero">
+    <div class="card">
+      <h1 style="font-size:28px;line-height:1.2;margin-bottom:8px">Three Ways To Explore</h1>
+      <ul style="opacity:.9;margin-left:18px">
+        <li><b>Journey:</b> spaceship flies planet to planet, stops, shows info.</li>
+        <li><b>Scroll Story:</b> planets appear with smooth reveal as you scroll.</li>
+        <li><b>Music Viz:</b> drop a song — planets pulse with the beat.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="sun" style="margin:auto"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div id="journey" class="card" aria-label="Journey Mode">
+      <div class="stars"></div><div class="stars2"></div><div class="stars3"></div>
+      <div class="path"></div>
+      <div class="sun-wrap"><div class="sun"></div></div>
+
+      <div class="planet-node" data-angle="330" data-name="Mercury" data-text="Smallest planet. Fast orbit.">
+        <img class="planet-img" src="Mercury-8-.png" alt="Mercury" width="34"><span class="name">Mercury</span>
+      </div>
+      <div class="planet-node" data-angle="300" data-name="Venus" data-text="Earth’s twin in size, but very hot.">
+        <img class="planet-img" src="venus-7.png" alt="Venus" width="46"><span class="name">Venus</span>
+      </div>
+      <div class="planet-node" data-angle="270" data-name="Earth" data-text="Our home. Liquid water and life.">
+        <img class="planet-img" src="earth-6.png" alt="Earth" width="52"><span class="name">Earth</span>
+      </div>
+      <div class="planet-node" data-angle="240" data-name="Mars" data-text="The Red Planet. Tallest volcano.">
+        <img class="planet-img" src="Mars-5.png" alt="Mars" width="42"><span class="name">Mars</span>
+      </div>
+      <div class="planet-node" data-angle="210" data-name="Jupiter" data-text="Gas giant. Great Red Spot.">
+        <img class="planet-img" src="Jupiter-3.png" alt="Jupiter" width="86"><span class="name">Jupiter</span>
+      </div>
+      <div class="planet-node" data-angle="180" data-name="Saturn" data-text="Rings of ice and rock.">
+        <img class="planet-img" src="saturn-3.png" alt="Saturn" width="80"><span class="name">Saturn</span>
+      </div>
+      <div class="planet-node" data-angle="120" data-name="Uranus" data-text="Spins on its side.">
+        <img class="planet-img" src="uranus-2.png" alt="Uranus" width="64"><span class="name">Uranus</span>
+      </div>
+      <div class="planet-node" data-angle="60" data-name="Neptune" data-text="Deep blue. Strong winds.">
+        <img class="planet-img" src="Neptune-1.png" alt="Neptune" width="60"><span class="name">Neptune</span>
+      </div>
+
+      <div class="ship" id="ship"><span>🚀</span></div>
+      <div class="ship-glow" id="shipGlow"></div>
+
+      <div class="toolbar">
+        <button class="btn primary" id="startTrip">Start Journey</button>
+        <button class="btn" id="pauseTrip">Pause</button>
+        <button class="btn" id="resumeTrip">Resume</button>
+        <button class="btn" id="resetTrip">Reset</button>
+      </div>
+
+      <div class="info-bubble" id="bubble">
+        <h3 id="bName"></h3>
+        <p id="bText" style="opacity:.9"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" id="story">
+    <h2 style="margin:6px 0 8px">🛰️ Scroll Story</h2>
+
+    <div class="section"><img src="Mercury-8-.png" alt="Mercury">
+      <div><h3>Mercury</h3><p>Closest to the Sun. A year is just 88 days.</p></div></div>
+
+    <div class="section"><img src="venus-7.png" alt="Venus">
+      <div><h3>Venus</h3><p>Thick clouds trap heat. Hottest surface.</p></div></div>
+
+    <div class="section"><img src="earth-6.png" alt="Earth">
+      <div><h3>Earth</h3><p>Life, oceans, and a friendly atmosphere.</p></div></div>
+
+    <div class="section"><img src="Mars-5.png" alt="Mars">
+      <div><h3>Mars</h3><p>Red deserts, polar caps, and tall volcanoes.</p></div></div>
+
+    <div class="section"><img src="Jupiter-3.png" alt="Jupiter">
+      <div><h3>Jupiter</h3><p>Biggest planet. Storms for centuries.</p></div></div>
+
+    <div class="section"><img src="saturn-3.png" alt="Saturn">
+      <div><h3>Saturn</h3><p>Iconic rings made of ice and rock.</p></div></div>
+
+    <div class="section"><img src="uranus-2.png" alt="Uranus">
+      <div><h3>Uranus</h3><p>Sideways spin. Faint rings.</p></div></div>
+
+    <div class="section"><img src="Neptune-1.png" alt="Neptune">
+      <div><h3>Neptune</h3><p>Fast winds. Deep blue color.</p></div></div>
+  </div>
+
+  <div class="container" id="visualizer">
+    <div class="v-top">
+      <h2>🎵 Music Visualizer</h2>
+      <audio id="audio" controls src="space-ambient-351305.mp3" style="flex:1"></audio>
+      <button class="btn" id="micBtn">Use Microphone</button>
+    </div>
+    <canvas id="vizCanvas"></canvas>
+    <div class="v-planets">
+      <div class="v-item"><img id="vMercury" src="Mercury-8-.png" width="34"><small>Mercury</small></div>
+      <div class="v-item"><img id="vVenus" src="venus-7.png" width="42"><small>Venus</small></div>
+      <div class="v-item"><img id="vEarth" src="earth-6.png" width="48"><small>Earth</small></div>
+      <div class="v-item"><img id="vMars" src="Mars-5.png" width="40"><small>Mars</small></div>
+      <div class="v-item"><img id="vJupiter" src="Jupiter-3.png" width="74"><small>Jupiter</small></div>
+      <div class="v-item"><img id="vSaturn" src="saturn-3.png" width="68"><small>Saturn</small></div>
+      <div class="v-item"><img id="vUranus" src="uranus-2.png" width="58"><small>Uranus</small></div>
+      <div class="v-item"><img id="vNeptune" src="Neptune-1.png" width="56"><small>Neptune</small></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
